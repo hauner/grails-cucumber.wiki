@@ -14,7 +14,7 @@ grails-cucumber is a [Grails](http://grails.org) plugin for [Cucumber](http://cu
 
 ## Current State ##
 
-It is not yet finished... but it is basically working:
+It is not yet production ready... but it is basically working:
 
 * it does run a super simple test feature "dummy.feature" with groovy step
   definitions.
