@@ -2,7 +2,7 @@ Welcome to the grails-cucumber wiki!
 
 ## What's this? ##
 
-grails-cucumber is a [Grails](http://grails.org) plugin for [Cucumber](http://cukes.info) based on cucumber-jvm [Cucumber-JVM](https://github.com/cucumber/cucumber-jvm).
+grails-cucumber is a [Grails](http://grails.org) plugin for [Cucumber](http://cukes.info) based on [Cucumber-JVM](https://github.com/cucumber/cucumber-jvm).
 
 
 ## Goals ##
