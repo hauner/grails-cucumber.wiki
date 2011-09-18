@@ -21,7 +21,7 @@ It is not yet production ready... but it is basically working:
 * the cucumber features are stored in the `test/cucumber` folder (along the
   other grails test stuff) and the (groovy) step definitions in
   `test/cucumber/step_definitions`
-* run only cucumber features with `grails test-app cucumber:`
+* run cucumber features only with `grails test-app cucumber:`
 
 
 ### Todo ###
