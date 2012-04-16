@@ -10,4 +10,5 @@ see [README.md](http://github.com/hauner/grails-cucumber)
 
 ### Articles
 
+* [[Automating Specification with Cucumber and Grails]]
 * [[Testing Grails with Cucumber and Geb]]
