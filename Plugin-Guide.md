@@ -82,14 +82,14 @@ The defaults in `CucumberConfig.groovy` notation are:
         tags = []
         
         features = ["test/functional"]
-        steps = ["test/functional"]
+        glue = ["test/functional"]
     }
 
 The hardcoded `test/cucumber` path used in the plugin before version 0.4.0 is now deprecated. If you still like to use it you can add it to the `features` and `steps` setting in  `CucumberConfig.groovy`.
 
     cucumber {
         features = ["test/cucumber"]
-        steps = ["test/cucumber"]
+        glue = ["test/cucumber"]
     }
     
 ### Location
