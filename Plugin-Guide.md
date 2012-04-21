@@ -99,15 +99,15 @@ To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` lik
 <a name="callingControllers"></a>
 ### calling Controllers
 
-We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we will get automatically when running normal integration tests by extending `GroovyTestCase`.  That is setting up the *mock request*, *response* and *session* objects.
+We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we get automatically when we implement normal integration tests by extending `GroovyTestCase`.  That is, setting up the *mock request*, *response* and *session* objects.
 
-It is just a few lines you have to call from from cucumber `Before` and `After` hooks.
+It is just a few lines you have to call from from the cucumber `Before` and `After` hooks.
 
 [integration test]: http://grails.org/doc/latest/guide/testing.html#integrationTesting
 
-#### Before & After
+#### Before & After Code
 
-Here is the required code we ahve to put in the `Before` and `After` hooks to get controller support in the step implementations:
+Here is the required code to put in the `Before` and `After` hooks to get controller support in the step implementations:
 
 	import org.codehaus.groovy.grails.test.support.GrailsTestRequestEnvironmentInterceptor
 	
