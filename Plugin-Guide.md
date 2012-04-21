@@ -1,5 +1,26 @@
 # Cucumber Grails Plugin Guide
 
+## Content
+
+* [Introduction](#Introduction)
+* [Plugin Installation](#Installation)
+* [`.feature`  Files Location](#featureLocation)
+* [Step Implementations Location](#stepLocation)
+* [Step Implementations](#stepImplementation)
+	* [calling GORM](#callingGORM)
+	* [calling Services](#callingServices)
+	* [calling Controllers](#callingControllers)
+	* [calling Geb](#callingGeb)
+* [Before & After Code](#beforeAndAfterHooks)
+* [Running Cucumber Features](#running)
+	* [Test Reports](#runningReports)
+* [Plugin Configuration](#configuration)
+	* [Convention over Configuration](configurationConvention)
+	* [Options](#configurationOptions)
+* [FAQ & Pitfalls](#faq)
+
+
+<a name="Introduction"></a>
 ## Introduction
 
 grails-cucumber is a [Grails][] plugin for [Cucumber][] based on [Cucumber-JVM][]. Cucumber-JVM is the JVM implementation of cucumber and it supports many JVM languages. Groovy is one of them.
@@ -12,6 +33,7 @@ The plugin runs cucumber *inside* a running grails application which allows us t
 [cucumber]: http://cukes.info
 [cucumber-jvm]: https://github.com/cucumber/cucumber-jvm
 
+<a name="Installation"></a>
 ## Plugin Installation
 
 grails-cucumber is a normal grails plugin. To use it in your grails application just add it to the `plugins` configuration block in `BuildConfig.groovy` like this (using the latest availabe version of the plugin):
@@ -20,6 +42,7 @@ grails-cucumber is a normal grails plugin. To use it in your grails application 
        test ":cucumber:0.4.0"
     }
  
+<a name="featureLocation"></a>
 ## `.feature`  Files Location
 The only convention regarding cucumber `.feature` files is that they should be in the `test/functional` directory. Inside it you can use *any* layout you like to structure the features.
 
@@ -27,6 +50,7 @@ The only convention regarding cucumber `.feature` files is that they should be i
 
 If you need to you can override this path. See Plugin Configuration.
 
+<a name="stepLocation"></a>
 ## Step Implementations Location
 The step implementations follow the same convention as the `.feature`s. They should be in `test/functional` and inside it you can use *any* layout you like to structure the steps.
 
@@ -36,23 +60,74 @@ The step implementations follow the same convention as the `.feature`s. They sho
 
 If you need to you can override this path. See Plugin Configuration.
 
+<a name="stepImplementation"></a>
 ## Step Implementations
 This section does contain some basic information for implementing steps: What is possible at all and how do I use specific grails functionality.
 
-### using GORM
+<a name="callingGORM"></a>
+### calling GORM
+There is nothing special about using GORM, just use it as in production code. Having a simple domain class `Book`
 
-### using Services
+	package books
+	
+	class Book {
+	    String author
+	    String title
+	}
 
-### using Controllers
-#### @Before & @After Code
+we can call dynamic finders as usual:
 
-### using Geb            
+    When (~"^I add \"([^\"]*)\"\$") { String bookTitle ->
+	   def book = Book.findByTitle (bookTitle)
+	   ...
+	}
+
+<a name="callingServices"></a>
+### calling Services
+To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` like this:
+
+	Given (~"^I have already added \"([^\"]*)\"\$") { String bookTitle ->
+	    def bookService = appCtx.getBean ("bookService")
+	    // do something with your service
+	}
+
+<a name="callingControllers"></a>
+### calling Controllers
+We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we will get automatically when running normal integration tests by extending `GroovyTestCase`.  That is setting up the *mock request*, *response* and *session* objects.
+
+It is just a few lines you have to call from from cucumber `Before` and `After` hooks.
+
+[integration test]: http://grails.org/doc/latest/guide/testing.html#integrationTesting
+
+#### Before & After
+Here is the required code we ahve to put in the `Before` and `After` hooks to get controller support in the step implementations:
+
+	import org.codehaus.groovy.grails.test.support.GrailsTestRequestEnvironmentInterceptor
+	
+	this.metaClass.mixin (cucumber.runtime.groovy.Hooks)
+	
+	
+	GrailsTestRequestEnvironmentInterceptor scenarioInterceptor
+	
+	Before () {
+	    scenarioInterceptor = new GrailsTestRequestEnvironmentInterceptor (appCtx)
+	    scenarioInterceptor.init ()
+	}
+	
+	After () {
+	    scenarioInterceptor.destroy ()
+	}
+
+<a name="callingGeb"></a>
+### calling Geb            
 See [Testing-Grails-with-Cucumber-and-Geb][cucumber-geb] for a complete tutorial.
 
-#### @Before & @After Code
- 
  [cucumber-geb]: https://github.com/hauner/grails-cucumber/wiki/Testing-Grails-with-Cucumber-and-Geb
- 
+
+<a name="beforeAndAfterHooks"></a>
+## Before & After Code
+  
+<a name="running"></a>
 ## Running Cucumber Features
 
 The plugin integrates cucumber as a [**grails test type**][testtype] into the grails test infrastructure. You can run the cucumber features via the `grails test-app` command and the test results will be included in the normal grails test reports.
@@ -68,11 +143,14 @@ Or, if you do not use a second *functional* test plugin you can also use:
 
 [testtype]: http://ldaley.com/post/615966534/custom-grails-test
 
+<a name="runningReports"></a>
 ### Test Reports
 The plugin integrates into grails test reporting. So *failing* steps, steps with *errors* or *undefined* steps are all reported by grails as FAILED. The normal cucumber output can be found in `target/test-reports`.
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+<a name="configuration"></a>
 ## Plugin Configuration
 
+<a name="configurationConvention"></a>
 ### Convention over Configuration
 The plugin does use a couple of default settings that can be overriden by `CucumberConfig.groovy` if you need to. If a setting is not given in the configuration file the default will be used.
 
@@ -91,12 +169,14 @@ The hardcoded `test/cucumber` path used in the plugin before version 0.4.0 is no
         features = ["test/cucumber"]
         glue = ["test/cucumber"]
     }
-    
+
+<a name="configurationLocation"></a>        
 ### Location
 The plugin will read the configuration from `grails-app/conf/CucumberConfig.groovy`. It is a a standard config slurper file.
 
 > We can adjust the paths where cucumber will look for  `.feature` files and step implementations so putting the configuration along the cucumer files does not work.
 
+<a name="configurationOptions"></a>
 ### Options
 
 #### Tags
@@ -138,6 +218,7 @@ To override or extend the locations cucumber will search for groovy scripts with
 
 > Note that settings this option will *override* the default `test/functional` path. If you want to keep it you have to add it to the `glue` path list.
 
+<a name="faq"></a>
 ## FAQ & Pitfalls
 
 * **The plugin fails when I try to run features in a non-english language.**
