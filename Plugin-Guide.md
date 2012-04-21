@@ -44,6 +44,7 @@ grails-cucumber is a normal grails plugin. To use it in your grails application 
  
 <a name="featureLocation"></a>
 ## `.feature`  Files Location
+
 The only convention regarding cucumber `.feature` files is that they should be in the `test/functional` directory. Inside it you can use *any* layout you like to structure the features.
 
 > The plugin will tell Cucumber-JVM to look for features in this directory and Cucumber-JVM will scan it recursivly.
@@ -52,6 +53,7 @@ If you need to you can override this path. See Plugin Configuration.
 
 <a name="stepLocation"></a>
 ## Step Implementations Location
+
 The step implementations follow the same convention as the `.feature`s. They should be in `test/functional` and inside it you can use *any* layout you like to structure the steps.
 
 >The plugin will tell Cucumber-JVM to look for the steps in this directory and Cucumber-JVM will scan it recursivly.
@@ -62,10 +64,12 @@ If you need to you can override this path. See Plugin Configuration.
 
 <a name="stepImplementation"></a>
 ## Step Implementations
+
 This section does contain some basic information for implementing steps: What is possible at all and how do I use specific grails functionality.
 
 <a name="callingGORM"></a>
 ### calling GORM
+
 There is nothing special about using GORM, just use it as in production code. Having a simple domain class `Book`
 
 	package books
@@ -84,6 +88,7 @@ we can call dynamic finders as usual:
 
 <a name="callingServices"></a>
 ### calling Services
+
 To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` like this:
 
 	Given (~"^I have already added \"([^\"]*)\"\$") { String bookTitle ->
@@ -93,6 +98,7 @@ To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` lik
 
 <a name="callingControllers"></a>
 ### calling Controllers
+
 We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we will get automatically when running normal integration tests by extending `GroovyTestCase`.  That is setting up the *mock request*, *response* and *session* objects.
 
 It is just a few lines you have to call from from cucumber `Before` and `After` hooks.
@@ -100,6 +106,7 @@ It is just a few lines you have to call from from cucumber `Before` and `After` 
 [integration test]: http://grails.org/doc/latest/guide/testing.html#integrationTesting
 
 #### Before & After
+
 Here is the required code we ahve to put in the `Before` and `After` hooks to get controller support in the step implementations:
 
 	import org.codehaus.groovy.grails.test.support.GrailsTestRequestEnvironmentInterceptor
@@ -120,13 +127,16 @@ Here is the required code we ahve to put in the `Before` and `After` hooks to ge
 
 <a name="callingGeb"></a>
 ### calling Geb            
+
 See [Testing-Grails-with-Cucumber-and-Geb][cucumber-geb] for a complete tutorial.
 
  [cucumber-geb]: https://github.com/hauner/grails-cucumber/wiki/Testing-Grails-with-Cucumber-and-Geb
 
 <a name="beforeAndAfterHooks"></a>
 ## Before & After Code
-  
+
+  todo
+    
 <a name="running"></a>
 ## Running Cucumber Features
 
@@ -145,6 +155,7 @@ Or, if you do not use a second *functional* test plugin you can also use:
 
 <a name="runningReports"></a>
 ### Test Reports
+
 The plugin integrates into grails test reporting. So *failing* steps, steps with *errors* or *undefined* steps are all reported by grails as FAILED. The normal cucumber output can be found in `target/test-reports`.
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
 <a name="configuration"></a>
@@ -152,6 +163,7 @@ The plugin integrates into grails test reporting. So *failing* steps, steps with
 
 <a name="configurationConvention"></a>
 ### Convention over Configuration
+
 The plugin does use a couple of default settings that can be overriden by `CucumberConfig.groovy` if you need to. If a setting is not given in the configuration file the default will be used.
 
 The defaults in `CucumberConfig.groovy` notation are:
@@ -172,6 +184,7 @@ The hardcoded `test/cucumber` path used in the plugin before version 0.4.0 is no
 
 <a name="configurationLocation"></a>        
 ### Location
+
 The plugin will read the configuration from `grails-app/conf/CucumberConfig.groovy`. It is a a standard config slurper file.
 
 > We can adjust the paths where cucumber will look for  `.feature` files and step implementations so putting the configuration along the cucumer files does not work.
