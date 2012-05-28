@@ -12,6 +12,7 @@
 	* [calling Controllers](#callingControllers)
 	* [calling Geb](#callingGeb)
 * [Before & After Code](#beforeAndAfterHooks)
+	* [Transactions](#transactions)
 * [Running Cucumber Features](#running)
 	* [Test Reports](#runningReports)
 * [Plugin Configuration](#configuration)
@@ -99,11 +100,20 @@ To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` lik
 <a name="callingControllers"></a>
 ### calling Controllers
 
-We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we get automatically when we implement normal integration tests by extending `GroovyTestCase`.  That is, setting up the *mock request*, *response* and *session* objects.
+We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we get automatically when we implement normal integration tests by extending `GroovyTestCase`.  That is, setting up the *mock request* , *response* and *session* objects.
 
 It is just a few lines you have to call from from the cucumber `Before` and `After` hooks.
 
-[integration test]: http://grails.org/doc/latest/guide/testing.html#integrationTesting
+*since 0. 6.0*  
+Alternatively to adding the two hooks manually we can also add a simple configuration block into a support file (like `env.groovy`) which will create the two hooks.
+
+	import static grails.plugin.cucumber.Hooks.hooks
+	
+	hooks {
+	    request ("@req")
+	}
+
+The `integration` setting takes a cucumber tag expression as parameter and adds a `Before` & `After` hook with the code in the next section passing the tag expression to the hooks.
 
 #### Before & After Code
 
@@ -135,8 +145,16 @@ See [Testing-Grails-with-Cucumber-and-Geb][cucumber-geb] for a complete tutorial
 <a name="beforeAndAfterHooks"></a>
 ## Before & After Code
 
-  todo
+<a name="transactions"></a>
+### Transactions
+Apart from a single constellation the plugin does/can not provide any support to wrap a scenario into a transaction to automate the cleanup of the database. We will have to provide `Before` and `After` hooks to setup and cleanup the database (see [cucumber & Grails: Transaction Rollback][transactions]). There are two options:
+
+* re-create the database schema on each scenario
+* restore the original database state with update/delete statements
+
+[transactions]: http://softnoise.wordpress.com/2012/05/28/cucumber-grails-transaction-rollback
     
+            
 <a name="running"></a>
 ## Running Cucumber Features
 
@@ -155,8 +173,11 @@ Or, if you do not use a second *functional* test plugin you can also use:
 
 <a name="runningReports"></a>
 ### Test Reports
+In JUnit we have *test suites* and *tests*. In Cucumber we have *features*, *scenarios* and *steps*. The plugin maps *features* to *test suites* and *scenarios* to *tests*. There is no direct mapping for *steps*. The *steps* will be reported as part of their *scenario*.
 
-The plugin integrates into grails test reporting. So *failing* steps, steps with *errors* or *undefined* steps are all reported by grails as FAILED. The normal cucumber output can be found in `target/test-reports`.
+Grails does only distinguish between *failures* and *errors* and knows nothing about *undefined* steps. *Undefined* steps will be therefore reported as *failure* which makes the *scenario* fail too.
+
+The plugin integrates into grails test reporting.  The normal cucumber output can be found in the html or plain test reports in `target/test-reports`.
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
 <a name="configuration"></a>
 ## Plugin Configuration
@@ -230,6 +251,28 @@ To override or extend the locations cucumber will search for groovy scripts with
 `glue` is a list of paths where each path is relative (below) the grails application root directory.
 
 > Note that settings this option will *override* the default `test/functional` path. If you want to keep it you have to add it to the `glue` path list.
+
+#### Standard Hooks
+
+*since 0.6.0*  
+The plugin provides a couple of *standard* hooks that can be enabled using the `hooks` configuration block. It should be placed in a groovy file on the `glue` path:
+		
+    import static grails.plugin.cucumber.Hooks.hooks
+	
+	hooks {
+	    integration ("@i9n")
+	}
+
+The `integration` setting enables grails integration test support which we will get automatically in normal integration tests by extending `GroovyTestCase`. It will simply create a `Before` and a `After` hook pair with the given tag expression to set up and clean up grails [integration testing][integration test]. Note that this is only usefull for ui-less testing.
+
+The following hooks are supported:
+
+* `request`: enable *mock request*, *response* and *session* (see [integration testing][integration test])
+*  `transaction`: enable automatic rollback (works only in integration test mode, see [integration testing][integration test])
+* `integration`: combination of `request` and `transaction` (see [integration testing][integration test])
+
+
+[integration test]: http://grails.org/doc/latest/guide/testing.html#integrationTesting
 
 <a name="faq"></a>
 ## FAQ & Pitfalls
