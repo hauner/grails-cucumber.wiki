@@ -14,6 +14,7 @@
 * [Before & After Code](#beforeAndAfterHooks)
 	* [Transactions](#transactions)
 * [Running Cucumber Features](#running)
+	* [Command Line Options](#runningCli)
 	* [Test Reports](#runningReports)
 * [Plugin Configuration](#configuration)
 	* [Convention over Configuration](configurationConvention)
@@ -157,7 +158,6 @@ Apart from a single constellation the plugin does/can not provide any support to
             
 <a name="running"></a>
 ## Running Cucumber Features
-
 The plugin integrates cucumber as a [**grails test type**][testtype] into the grails test infrastructure. You can run the cucumber features via the `grails test-app` command and the test results will be included in the normal grails test reports.
 
 Currently the plugin registers the cucumber test type only to the **functional test phase**. To run the cucumber features you call grails by one of the following commands:
@@ -170,6 +170,15 @@ Or, if you do not use a second *functional* test plugin you can also use:
     grails test-app functional:
 
 [testtype]: http://ldaley.com/post/615966534/custom-grails-test
+
+<a name="runningCli"></a>
+### Command Line Options
+
+#### @tag filter
+*since 0.6.0*
+If the command line contains `:cucumber`, `@tag` parameters are evaluated to filter execution of features or scenarios. Standard cucumber syntax applies without the `--tags` option keyword. Setting tags on the comand line will overwrite `CucumberConfig.groovy`:
+
+        grails test-app :cucumber @foo,~@bar @zap
 
 <a name="runningReports"></a>
 ### Test Reports
