@@ -114,7 +114,9 @@ Alternatively to adding the two hooks manually we can also add a simple configur
 	    request ("@req")
 	}
 
-The `integration` setting takes a cucumber tag expression as parameter and adds a `Before` & `After` hook with the code in the next section passing the tag expression to the hooks.
+The `request` setting takes a cucumber tag expression as parameter and adds a `Before` & `After` hook passing the tag expression (`"@req"` in the above example) to the hooks (so they will run only for features or scenarios marked with the `@req` tag).
+
+The  next section shows the code that is executed in the *request* hooks. See also **Standard Hooks** in [Options](#configurationOptions).
 
 #### Before & After Code
 
