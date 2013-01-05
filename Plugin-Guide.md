@@ -41,7 +41,7 @@ The plugin runs cucumber *inside* a running grails application which allows us t
 grails-cucumber is a normal grails plugin. To use it in your grails application just add it to the `plugins` configuration block in `BuildConfig.groovy` like this (using the latest availabe version of the plugin):
 
     plugins {
-       test ":cucumber:0.4.0"
+       test ":cucumber:0.7.0"
     }
  
 <a name="featureLocation"></a>
