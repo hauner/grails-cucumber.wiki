@@ -178,9 +178,35 @@ Or, if you do not use a second *functional* test plugin you can also use:
 
 #### @tag filter
 *since 0.6.0*
-If the command line contains `:cucumber`, `@tag` parameters are evaluated to filter execution of features or scenarios. Standard cucumber syntax applies without the `--tags` option keyword. Setting tags on the comand line will overwrite `CucumberConfig.groovy`:
+If the command line contains `:cucumber`, `@tag` arguments are evaluated to filter execution of features or scenarios. Standard cucumber syntax applies without the `--tags` option keyword. Setting tags on the comand line will overwrite `CucumberConfig.groovy`:
 
-        grails test-app :cucumber @foo,~@bar @zap
+    grails test-app :cucumber @foo,~@bar @zap
+
+#### file/dir filter
+*since 0.8.0*
+If the command line contains `:cucumber` and some other arguments (i.e no `@tag`s) they are evaluated as file/dir and line filter for features and scenarios. The filter info is just passed through to cucumber and can be whatever cucumber does except. Here are a few examples:
+
+    // features
+    grails test-app :cucumber foo.feature bar.feature
+        
+    // feature with line numbers
+    grails test-app :cucumber foo.feature:10:17
+        
+    // feature with "full" path
+    grails test-app :cucumber test/functional/foo/bar.feature
+        
+    // feature directories
+    grails test-app :cucumber foodir bardir
+
+Normally you would have to provide the full path (relative to the grails project root directory) to the files/dirs. As a convinience, the given feature files/dirs will be prefixed with the configured feature path (see [Options](#configurationOptions)).
+
+If the feature path is not changed, all files/dirs will be prefixed with `test/functional`. Calling
+   
+    grails test-app :cucumber foo.feature
+   
+the plugin will pass `test/functional/foo.feature` to cucumber.
+
+Note that this step is skipped if you have configured multiple feature paths. Because the plugin can not decide which feature path contains a given file/dir you have to provide the full path yourself. 
 
 <a name="runningReports"></a>
 ### Test Reports
