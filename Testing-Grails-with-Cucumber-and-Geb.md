@@ -201,7 +201,7 @@ Finally it should look like this (I have added the assertions to make sure we ge
 
 `test/cucumber/steps/Book_Steps.groovy`:
 
-	import static cucumber.runtime.groovy.EN.*
+	import static cucumber.api.groovy.EN.*
 	
 	Given (~'^I open the book tracker$') { ->
 	    assert false
@@ -225,7 +225,7 @@ Create a new file `test/cucumber/support/env.groovy`:
 	import geb.binding.BindingUpdater
 	import geb.Browser
 	
-	import static cucumber.runtime.groovy.Hooks.*
+	import static cucumber.api.groovy.Hooks.*
 	
 	Before () {
 	    bindingUpdater = new BindingUpdater (binding, new Browser ())
@@ -667,7 +667,7 @@ We just have to add it to the setup (`Before ()`) or tear down code (`After ()`)
 	import geb.Browser
 	import data.Data
 	
-	import static cucumber.runtime.groovy.Hooks.*
+	import static cucumber.api.groovy.Hooks.*
 
 		
 	Before () {
