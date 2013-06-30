@@ -6,6 +6,7 @@
 * [Plugin Installation](#Installation)
 * [`.feature`  Files Location](#featureLocation)
 * [Step Implementations Location](#stepLocation)
+* [Compiled Steps](#compiledSteps)
 * [Step Implementations](#stepImplementation)
 	* [calling GORM](#callingGORM)
 	* [calling Services](#callingServices)
@@ -38,7 +39,7 @@ The plugin runs cucumber *inside* a running grails application which allows us t
 <a name="Installation"></a>
 ## Plugin Installation
 
-grails-cucumber is a normal grails plugin. To use it in your grails application just add it to the `plugins` configuration block in `BuildConfig.groovy` like this (using the latest availabe version of the plugin):
+grails-cucumber is a normal grails plugin. To use it in your grails application just add it to the `plugins` configuration block in `BuildConfig.groovy` like this (using the latest available version of the plugin):
 
     plugins {
        test ":cucumber:0.7.0"
@@ -63,6 +64,41 @@ The step implementations follow the same convention as the `.feature`s. They sho
 >Note that you should not mix *cucumber groovy scripts* with other groovy scripts. Cucumber-JVM will run *all* groovy scripts it will find in the given path. Chances are high that this will fail and is probably not what you want anyway.
 
 If you need to you can override this path. See Plugin Configuration.
+
+<a name="compiledSteps"></a>
+## Compiled Steps
+
+*since 0.9.0*  
+It is possible to compile the step files before running the features. There are two things to configure in `CucumberConfig.groovy` (see [configuration](#configuration)): first, the location of the source files using the `sources` option and second, the classpath of the steps using the `glue` option:
+
+		cucumber {
+			// steps, hooks etc that will be compiled
+		    sources = ["test/cucumber"]
+		
+		    // .. and where cucumber will find the compiled steps & hooks
+			glue = ["classpath:<the steps and hooks package>"]
+		}
+
+	A layout that seperates the feature files from the step code could look like this:
+
+		cucumber {
+		    // here we save the feature files...
+		    features = ["test/cucumber"]
+
+			// steps, hooks etc that will be compiled
+			// if the steps are in "test/functional" we do not need to configure it
+		    // sources = ["test/functional"]
+	
+		    // .. and where cucumber will find the compiled steps & hooks
+			glue = ["classpath:<the steps and hooks package>"]
+		}
+
+
+	#### Note ####
+	The steps should be in their own package and there should be no other (normal) classes in this package.  Cucumber will load **all** classes in the given package(s). To avoid complications it is recommended to keep the steps in isolation. It is ok to put (normal) classes into the `sources` directories to compile them but they should be in a different package that is not listed in the `glue` configuration.
+
+See Plugin Configuration for the details of the `source` and `glue` option.
+
 
 <a name="stepImplementation"></a>
 ## Step Implementations
@@ -150,6 +186,7 @@ See [Testing-Grails-with-Cucumber-and-Geb][cucumber-geb] for a complete tutorial
 
 <a name="transactions"></a>
 ### Transactions
+
 Apart from a single constellation the plugin does/can not provide any support to wrap a scenario into a transaction to automate the cleanup of the database. We will have to provide `Before` and `After` hooks to setup and cleanup the database (see [cucumber & Grails: Transaction Rollback][transactions]). There are two options:
 
 * re-create the database schema on each scenario
@@ -160,6 +197,7 @@ Apart from a single constellation the plugin does/can not provide any support to
             
 <a name="running"></a>
 ## Running Cucumber Features
+
 The plugin integrates cucumber as a [**grails test type**][testtype] into the grails test infrastructure. You can run the cucumber features via the `grails test-app` command and the test results will be included in the normal grails test reports.
 
 Currently the plugin registers the cucumber test type only to the **functional test phase**. To run the cucumber features you call grails by one of the following commands:
@@ -275,6 +313,25 @@ To override or extend the locations where cucumber will search for `.feature` fi
 
 [tags]: https://github.com/cucumber/cucumber/wiki/Tags
 
+#### Step Sources Location (compiled Steps)
+*since 0.9.0*  
+To compile the steps before running the features you have to configure the location of the step source files. This is done with the `source` option:
+
+	cucumber {
+		// steps, hooks etc that will be compiled
+	    sources = ["test/cucumber"]
+	    
+	    // remember to set the glue option!
+	}
+
+It is possible to list multiple source directories.
+
+If  grails-cucumber does find a `sources` option in the configuration  it will compile all files in the given directories. `sources` does not have a default value, so if not set the plugin will not use compiled steps.
+
+If you use `test/functional` as the step source directory you don't have to add the `source` option. `test/functional` will be compiled by grails automatically.
+
+To use compiled steps it it also required to configure the packages of the steps in the `glue` option. This is described in the next section.
+
 #### Step Implementation Location
 To override or extend the locations cucumber will search for groovy scripts with gherkin steps or hooks you can use the `glue` option:
 
@@ -289,8 +346,17 @@ To override or extend the locations cucumber will search for groovy scripts with
 
 > Note that settings this option will *override* the default `test/functional` path. If you want to keep it you have to add it to the `glue` path list.
 
-#### Standard Hooks
+*since 0.9.0*  
+If the steps and hooks are compiled we have to tell cucumber the package names instead of the paths to the step source files. This is done using the `classpath` notation:
 
+    cucumber {
+        glue = [
+            "classpath:<package name>",
+            "classpath:<another package name>"
+        ]
+    }
+
+#### Standard Hooks
 *since 0.6.0*  
 The plugin provides a couple of *standard* hooks that can be enabled using the `hooks` configuration block. It should be placed in a groovy file on the `glue` path:
 		
