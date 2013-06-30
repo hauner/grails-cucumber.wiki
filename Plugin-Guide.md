@@ -79,7 +79,7 @@ It is possible to compile the step files before running the features. There are 
 			glue = ["classpath:<the steps and hooks package>"]
 		}
 
-	A layout that seperates the feature files from the step code could look like this:
+A layout that seperates the feature files from the step code could look like this:
 
 		cucumber {
 		    // here we save the feature files...
