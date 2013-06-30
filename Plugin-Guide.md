@@ -94,8 +94,8 @@ A layout that seperates the feature files from the step code could look like thi
 		}
 
 
-	#### Note ####
-	The steps should be in their own package and there should be no other (normal) classes in this package.  Cucumber will load **all** classes in the given package(s). To avoid complications it is recommended to keep the steps in isolation. It is ok to put (normal) classes into the `sources` directories to compile them but they should be in a different package that is not listed in the `glue` configuration.
+#### Note ####
+The steps should be in their own package and there should be no other (normal) classes in this package.  Cucumber will load **all** classes in the given package(s). To avoid complications it is recommended to keep the steps in isolation. It is ok to put (normal) classes into the `sources` directories to compile them but they should be in a different package that is not listed in the `glue` configuration.
 
 See Plugin Configuration for the details of the `source` and `glue` option.
 
