@@ -172,7 +172,7 @@ Finally it should look like this:
 
     import cucumber.runtime.PendingException
 
-    this.metaClass.mixin (cucumber.runtime.groovy.EN)
+    this.metaClass.mixin (cucumber.api.groovy.EN)
 
 
     Given (~"^I open the book tracker\$") { ->
