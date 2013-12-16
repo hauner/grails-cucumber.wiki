@@ -246,6 +246,16 @@ the plugin will pass `test/functional/foo.feature` to cucumber.
 
 Note that this step is skipped if you have configured multiple feature paths. Because the plugin can not decide which feature path contains a given file/dir you have to provide the full path yourself. 
 
+### --format
+*since 0.10.0*
+
+Using the `--format` arg on the command line will add an additional formatter. The formatter description will be passed "as is" to cucumber and has the same syntax as cucumbers `--format` option:
+
+    // use json formatter
+    grails test-app :cucumber --format=json:target/test-reports/cucumber.json
+
+Note that there is a '=' character between `--format` and its value and that only one `--format` option can be used. Multiple formatters can be configured in `CucumberConfig.groovy` (see [Options](#configurationOptions)).
+
 <a name="runningReports"></a>
 ### Test Reports
 In JUnit we have *test suites* and *tests*. In Cucumber we have *features*, *scenarios* and *steps*. The plugin maps *features* to *test suites* and *scenarios* to *tests*. There is no direct mapping for *steps*. The *steps* will be reported as part of their *scenario*.
@@ -312,6 +322,23 @@ To override or extend the locations where cucumber will search for `.feature` fi
 > Note that settings this option will *override* the default `test/functional` path. If you want to keep it you have to add it to the `features` path list.
 
 [tags]: https://github.com/cucumber/cucumber/wiki/Tags
+
+#### Formats/Formatters
+*since 0.10.0*  
+Additional cucumber formats/formatters can be set  with the `formats` configuration option:
+
+    cucumber {
+        formats = [
+        	"json:target/test-reports/cucumber.json",
+        	"html:target/test-reports/cucumber"
+        ]
+    }
+
+`formats` is a list of strings where each item corresponds to a single cucumber `--format` option.  See the cucumber documentation to read more about the [`--format`][formats] switch. 
+
+The plugins (default) grails formatter will aways run.
+
+[formats]: https://github.com/cucumber/cucumber/wiki/Formats
 
 #### Step Sources Location (compiled Steps)
 *since 0.9.0*  
