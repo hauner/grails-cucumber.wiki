@@ -12,4 +12,4 @@ see [README.md](http://github.com/hauner/grails-cucumber)
 
 * [[Automating Specification with Cucumber and Grails]]
 * [[Testing Grails with Cucumber and Geb]]
-* [Compiled Steps][http://softnoise.wordpress.com/2013/05/20/grails-grails-cucumber-and-compiled-steps/]
+* [Grails & Cucumber: Compiled Steps](http://softnoise.wordpress.com/2013/05/20/grails-grails-cucumber-and-compiled-steps/)
