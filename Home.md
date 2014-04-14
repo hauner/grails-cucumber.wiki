@@ -22,4 +22,4 @@ The full code of the examples used in the above articles can be found [here](htt
 
 All examples are currently based on version 0.11.0 of the plugin and grails 2.3.7.
 
-So the code for the last two examples doesn't match to 100% what is described in the articles, especially the last two articles.
+The code for the last two examples doesn't match to 100% what is described in the articles, especially the last two articles.
