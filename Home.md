@@ -1,8 +1,14 @@
 Welcome to the grails-cucumber wiki!
 
 ## What's this? ##
+grails-cucumber is a [Grails][] plugin for [Cucumber][] based on [Cucumber-JVM][]. Cucumber-JVM
+is the JVM implementation of cucumber with support for many JVM languages.
 
-see [README.md](http://github.com/hauner/grails-cucumber)
+[grails]: http://grails.org
+[cucumber]: http://cukes.info
+[cucumber-jvm]: https://github.com/cucumber/cucumber-jvm
+
+see [README.md](http://github.com/hauner/grails-cucumber) or the documentation below for more details.
 
 ## Documentation ##
 
@@ -20,6 +26,4 @@ see [README.md](http://github.com/hauner/grails-cucumber)
 
 The full code of the examples used in the above articles can be found [here](https://github.com/hauner/grails-cucumber/tree/master/test/projects). The examples use the plugin as an inline plugin. So you should pull the repository from the root or you have to adjust `BuildConfig.groovy` to explicitly load the plugin.
 
-All examples are currently based on version 0.11.0 of the plugin and grails 2.3.7.
-
-The code for the last two examples doesn't match to 100% what is described in the articles, especially the last two articles.
+All examples have been updated to run with version 0.11.0 of the plugin and grails 2.3.7. So the code will probably not match to 100 percent to what is described in the (older) articles.
