@@ -32,6 +32,10 @@ grails-cucumber is a *functional* test plugin for grails. It is not meant to imp
 
 The plugin runs cucumber *inside* a running grails application which allows us to use the grails api in the cucumber step implementations. We can call GORM stuff like dynamic finders, services or even controllers.
 
+*since 0.10.0, Grails 2.3*  
+> **Note**
+Running functional tests and the app in the same process is deprecated by Grails. It (currently) does still work but it is not recommended to avoid subtle differences between test and live environment. Therefore the *in-process* features of the plugin are deprecated too.
+
 [grails]: http://grails.org
 [cucumber]: http://cukes.info
 [cucumber-jvm]: https://github.com/cucumber/cucumber-jvm
@@ -107,6 +111,8 @@ This section does contain some basic information for implementing steps: What is
 
 <a name="callingGORM"></a>
 ### calling GORM
+*deprecated since 0.10.0*
+> Grails 2.3+ Note: this will **not** work in forked mode but only in non forked mode.
 
 There is nothing special about using GORM, just use it as in production code. Having a simple domain class `Book`
 
@@ -126,6 +132,8 @@ we can call dynamic finders as usual:
 
 <a name="callingServices"></a>
 ### calling Services
+*deprecated since 0.10.0*
+> Grails 2.3+ Note: this will **not** work in forked mode but only in non forked mode.
 
 To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` like this:
 
@@ -136,6 +144,8 @@ To create a Service in a cucumber step call `appCtx.getBean ("<bean name>")` lik
 
 <a name="callingControllers"></a>
 ### calling Controllers
+*deprecated since 0.10.0*
+> Grails 2.3+ Note: this will **not** work in forked mode but only in non forked mode.
 
 We can create & use Controllers in the same way as in a normal grails controller [integration test][]. We just have to add some setup & cleanup that we get automatically when we implement normal integration tests by extending `GroovyTestCase`.  That is, setting up the *mock request* , *response* and *session* objects.
 
@@ -384,7 +394,9 @@ If the steps and hooks are compiled we have to tell cucumber the package names i
     }
 
 #### Standard Hooks
-*since 0.6.0*  
+*since 0.6.0*, *deprecated since 0.10.0*
+> Grails 2.3+ Note: this will **not** work in forked mode but only in non forked mode.
+  
 The plugin provides a couple of *standard* hooks that can be enabled using the `hooks` configuration block. It should be placed in a groovy file on the `glue` path:
 		
     import static grails.plugin.cucumber.Hooks.hooks
