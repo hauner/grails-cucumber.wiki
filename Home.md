@@ -18,6 +18,7 @@ see [README.md](http://github.com/hauner/grails-cucumber) or the documentation b
 
 (from newest to oldest...)
 
+* [Grails: Using fork mode with grails-cucumber plugin](http://softnoise.wordpress.com/2014/06/29/grails-using-fork-mode-with-grails-cucumber-plugin/)
 * [Grails: Cucumber with HTTPBuilder & RemoteControl](http://softnoise.wordpress.com/2014/01/27/grails-cucumber-with-httpbuilder-remotecontrol/)
 * [Grails & Cucumber: Compiled Steps](http://softnoise.wordpress.com/2013/05/20/grails-grails-cucumber-and-compiled-steps/)
 * [Cucumber & Grails: Transaction Rollback](http://softnoise.wordpress.com/2012/05/28/cucumber-grails-transaction-rollback/)
